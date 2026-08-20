@@ -1,0 +1,467 @@
+/* ================================
+   BASIC RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   BODY
+================================ */
+
+body {
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    background-image: url("ChatGPT\ Image\ Aug\ 8\,\ 2026\,\ 08_25_47\ AM.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #111;
+
+    transition: 0.3s;
+}
+
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 30px 0;
+}
+
+
+/* ================================
+   THEME BUTTON
+================================ */
+
+#themeBtn {
+    float: right;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    background: white;
+
+    color: #111;
+}
+
+
+/* ================================
+   MAIN HEADING
+================================ */
+
+h1 {
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    color: white;
+
+    text-shadow: 2px 2px 5px black;
+}
+
+
+/* ================================
+   SEARCH SECTION
+================================ */
+
+.search-section {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Search input */
+
+#cityInput {
+    flex: 1;
+
+    padding: 15px;
+
+    font-size: 18px;
+
+    border-radius: 10px;
+
+    border: 2px solid white;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    outline: none;
+}
+
+
+/* Search button */
+
+#searchBtn {
+    padding: 15px 20px;
+
+    font-size: 16px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #2196f3;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+#searchBtn:hover {
+    background: #1976d2;
+}
+
+
+/* ================================
+   LOADING
+================================ */
+
+#loading {
+    display: none;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 18px;
+}
+
+
+/* Loading spinner */
+
+.spinner {
+    width: 40px;
+    height: 40px;
+
+    border: 5px solid #ddd;
+
+    border-top: 5px solid #2196f3;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+
+    margin: 10px auto;
+}
+
+
+@keyframes spin {
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ================================
+   ERROR MESSAGE
+================================ */
+
+#errorMsg {
+    color: #ff3333;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin: 20px 0;
+}
+
+
+/* ================================
+   GLASS CARDS
+================================ */
+
+.card,
+.forecast-card,
+.favorites-section {
+
+    background: rgba(255, 255, 255, 0.20);
+
+    backdrop-filter: blur(8px);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin-top: 20px;
+}
+
+
+/* ================================
+   CURRENT WEATHER
+================================ */
+
+#weatherCard {
+
+    display: none;
+
+    color: white;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+
+#weatherCard h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+}
+
+
+#weatherCard p {
+
+    font-size: 18px;
+
+    margin: 8px 0;
+}
+
+
+/* Favorite button */
+
+#favoriteBtn {
+
+    margin-top: 15px;
+
+    padding: 10px 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #111;
+}
+
+
+/* ================================
+   FORECAST
+================================ */
+
+.forecast-section {
+
+    margin-top: 30px;
+}
+
+
+.forecast-section h2 {
+
+    color: white;
+
+    text-shadow: 1px 1px 3px black;
+
+    margin-bottom: 15px;
+}
+
+
+#forecastContainer {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 15px;
+}
+
+
+.forecast-card {
+
+    color: white;
+
+    text-align: center;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+
+.forecast-card h3 {
+
+    margin-bottom: 10px;
+}
+
+
+/* ================================
+   FAVORITES
+================================ */
+
+.favorites-section h2 {
+
+    margin-bottom: 15px;
+
+    color: white;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+
+.favorite-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 8px 0;
+
+    color: white;
+}
+
+
+.favorite-city {
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+
+.remove-btn {
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+
+/* ================================
+   DARK MODE
+================================ */
+
+body.dark {
+
+    color: white;
+
+    /* Same background image, but darker */
+
+    background-image:
+
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+
+        url("ChatGPT\ Image\ Aug\ 8\,\ 2026\,\ 08_25_47\ AM.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-attachment: fixed;
+}
+
+
+/* Dark search input */
+
+body.dark #cityInput {
+
+    background: rgba(25, 25, 25, 0.80);
+
+    color: white;
+
+    border: 1px solid #555;
+}
+
+
+/* Dark buttons */
+
+body.dark #themeBtn {
+
+    background: rgba(30, 30, 30, 0.85);
+
+    color: white;
+}
+
+
+body.dark #searchBtn {
+
+    background: #1565c0;
+
+    color: white;
+}
+
+
+body.dark #favoriteBtn {
+
+    background: #333;
+
+    color: white;
+}
+
+
+/* Dark glass cards */
+
+body.dark .card,
+body.dark .forecast-card,
+body.dark .favorites-section {
+
+    background: rgba(0, 0, 0, 0.35);
+
+    color: white;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 700px) {
+
+    .search-section {
+
+        flex-direction: column;
+    }
+
+
+    #forecastContainer {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    #themeBtn {
+
+        float: none;
+
+        display: block;
+
+        margin-left: auto;
+
+        margin-bottom: 20px;
+    }
+
+}
